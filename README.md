@@ -16,17 +16,32 @@ For example, the testbench writes `0xDEADBEEF` to address `0x04` and reads it ba
 
 ## Run the simulation
 
-With Icarus Verilog installed, open a terminal in the folder containing the HDL files and run:
+Install Icarus Verilog and run the simulation from the repository root:
 
 ```sh
-iverilog -g2012 -s tb_jtag_apb -o sim.vvp \
-  jtag_tap.v jtag_apb_top.v apb_master_cdc.v apb_regfile.v tb_jtag_apb.sv
-vvp sim.vvp
+sh run.sh
 ```
 
-For EDA Playground, select **SystemVerilog/Verilog** and **Icarus Verilog**. Put the four Verilog modules in the Design pane and the SystemVerilog testbench in the Testbench pane. Enable **Open EPWave after run** to view the generated `jtag_apb.vcd`.
+The script compiles the Verilog modules in `rtl/` and runs the self-checking
+SystemVerilog testbench in `tb/`. A successful run prints `ALL TESTS PASSED`.
+The testbench exits with a nonzero status if a check fails or the run times out.
+
+Icarus Verilog 12.0 produced this summary from a clean checkout:
+
+```text
+==== 51 checks, 0 errors ====
+ALL TESTS PASSED
+```
+
+For EDA Playground, select **SystemVerilog/Verilog** and **Icarus Verilog**. Put the four Verilog source files from `rtl/` in the Design pane and the SystemVerilog testbench in the Testbench pane. Enable **Open EPWave after run** to view the generated `jtag_apb.vcd`.
 
 The testbench checks register readback, invalid accesses, requests submitted while busy, and TAP reset during an APB transfer. In the waveform, follow `req_toggle` into `psel`, `penable`, and `pready`, then watch `ack_toggle` and its synchronized copy `a2`.
+
+## Waveform
+
+![EPWave trace of a TAP-only reset with no APB transaction](jtag.png)
+
+*TAP-only reset near 213 µs leaves the handshake toggles unchanged and does not assert `psel`.*
 
 ## Scope
 
