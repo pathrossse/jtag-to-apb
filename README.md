@@ -46,3 +46,7 @@ The testbench checks register readback, invalid accesses, requests submitted whi
 ## Scope
 
 This project demonstrates TAP-based register access and clock-domain crossing in RTL simulation. Full boundary-scan compliance and hardware CDC sign-off are outside the project scope.
+
+## License
+
+[MIT](LICENSE)
